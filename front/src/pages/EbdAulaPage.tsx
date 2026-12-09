@@ -8,6 +8,7 @@ import { Carregando } from '../components/Carregando'
 import { formatarData, hojeLocal } from '../formatar'
 import { STATUS_PRESENCA } from '../rotulos'
 import { useCarga } from '../useCarga'
+import { Aviso } from '../components/Aviso'
 
 const STATUS: StatusPresenca[] = ['P', 'A', 'J']
 
@@ -118,7 +119,7 @@ function FormularioAula({ classe, aula, alunos }: FormProps) {
             {lancados} de {linhas.length} lançados · {resumo.map((r) => `${STATUS_PRESENCA[r.st]}: ${r.n}`).join(' · ')}.
             Quem ficar sem marca não recebe lançamento.
           </p>
-          <div className="tabela-wrap">
+          <div className="tabela-wrap cartoes">
             <table>
               <thead>
                 <tr>
@@ -129,12 +130,12 @@ function FormularioAula({ classe, aula, alunos }: FormProps) {
               <tbody>
                 {linhas.map((l) => (
                   <tr key={l.alunoId}>
-                    <td>
+                    <td data-rotulo="<tr> <th>Aluno">
                       {l.nome}
                       <br />
                       <small className="ajuda">{l.detalhe}</small>
                     </td>
-                    <td>
+                    <td data-rotulo="Presença">
                       <div role="radiogroup" aria-label={`Presença de ${l.nome}`} className="segmentado">
                         {STATUS.map((st) => (
                           <label key={st} className={marcas[l.alunoId] === st ? `seg ativo st-${st}` : 'seg'} title={STATUS_PRESENCA[st]}>
@@ -159,7 +160,7 @@ function FormularioAula({ classe, aula, alunos }: FormProps) {
         </>
       )}
 
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
       <div className="acoes-form acoes-topo">
         <button type="submit" className="botao" disabled={enviando || !classe.ativa}>
           {enviando ? 'Salvando…' : aula === null ? 'Registrar aula' : 'Salvar alterações'}
@@ -183,7 +184,7 @@ export function EbdAulaPage() {
   if (erro) {
     return (
       <section className="pagina">
-        <p className="aviso erro" role="alert">{erro}</p>
+        <Aviso tipo="erro">{erro}</Aviso>
         <Link to={`/ebd/${id}?aba=aulas`}>← Voltar</Link>
       </section>
     )

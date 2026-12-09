@@ -12,6 +12,9 @@ import { EbdFrequenciaTab } from '../components/EbdFrequenciaTab'
 import { EbdProfessoresTab } from '../components/EbdProfessoresTab'
 import { useAcessoEbd } from '../useAcessoEbd'
 import { useCarga } from '../useCarga'
+import { Selo } from '../components/Selo'
+import { Abas } from '../components/Abas'
+import { Aviso } from '../components/Aviso'
 
 const ABAS = [
   { id: 'alunos', rotulo: 'Alunos' },
@@ -55,7 +58,7 @@ function EditarClasseDialogo({
       <form onSubmit={enviar} noValidate>
         <Campo rotulo="Nome *" value={nome} onChange={(e) => setNome(e.target.value)} maxLength={100} autoFocus />
         <Campo rotulo="Faixa etária (opcional)" value={faixa} onChange={(e) => setFaixa(e.target.value)} maxLength={100} />
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Salvando…' : 'Salvar'}
@@ -93,7 +96,7 @@ export function EbdClassePage() {
   if (erro && !classe) {
     return (
       <section className="pagina">
-        <p className="aviso erro" role="alert">{erro}</p>
+        <Aviso tipo="erro">{erro}</Aviso>
         <Link to="/ebd">← EBD</Link>
       </section>
     )
@@ -108,7 +111,7 @@ export function EbdClassePage() {
       <div className="titulo-linha">
         <h1>
           {classe.nome}
-          {!classe.ativa && <span className="selo selo-imagem">Desativada</span>}
+          {!classe.ativa && <Selo className="selo-imagem">Desativada</Selo>}
         </h1>
         {gestor && (
           <div className="acoes">
@@ -127,35 +130,16 @@ export function EbdClassePage() {
         {classe.total_professores === 1 ? 'professor' : 'professores'}
       </p>
       {!classe.ativa && (
-        <p className="aviso atencao" role="status">
-          Classe desativada: o histórico continua aqui, mas ela não recebe alunos, aulas nem presença até ser reativada.
-        </p>
+        <Aviso tipo="atencao">Classe desativada: o histórico continua aqui, mas ela não recebe alunos, aulas nem presença até ser reativada.</Aviso>
       )}
-      {erroAcao && <p className="aviso erro" role="alert">{erroAcao}</p>}
+      {erroAcao && <Aviso tipo="erro">{erroAcao}</Aviso>}
 
-      <div className="abas" role="tablist" aria-label="Seções da classe">
-        {ABAS.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            role="tab"
-            id={`aba-${a.id}`}
-            aria-selected={aba === a.id}
-            aria-controls={`painel-${a.id}`}
-            className={aba === a.id ? 'aba ativa' : 'aba'}
-            onClick={() => setParams({ aba: a.id }, { replace: true })}
-          >
-            {a.rotulo}
-          </button>
-        ))}
-      </div>
-
-      <div role="tabpanel" id={`painel-${aba}`} aria-labelledby={`aba-${aba}`} className="painel">
-        {aba === 'alunos' && <EbdAlunosTab classeId={id} ativa={classe.ativa} onMudou={recarregar} />}
-        {aba === 'professores' && <EbdProfessoresTab classeId={id} ativa={classe.ativa} gestor={gestor} onMudou={recarregar} />}
-        {aba === 'aulas' && <EbdAulasTab classeId={id} ativa={classe.ativa} />}
-        {aba === 'frequencia' && <EbdFrequenciaTab classeId={id} />}
-      </div>
+      <Abas abas={ABAS} ativa={aba} rotulo="Seções da classe" onMudar={(id) => setParams({ aba: id }, { replace: true })}>
+          {aba === 'alunos' && <EbdAlunosTab classeId={id} ativa={classe.ativa} onMudou={recarregar} />}
+          {aba === 'professores' && <EbdProfessoresTab classeId={id} ativa={classe.ativa} gestor={gestor} onMudou={recarregar} />}
+          {aba === 'aulas' && <EbdAulasTab classeId={id} ativa={classe.ativa} />}
+          {aba === 'frequencia' && <EbdFrequenciaTab classeId={id} />}
+      </Abas>
 
       {editando && (
         <EditarClasseDialogo

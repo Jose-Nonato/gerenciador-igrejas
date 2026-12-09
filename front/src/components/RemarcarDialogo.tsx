@@ -8,6 +8,7 @@ import { useCarga } from '../useCarga'
 import { Carregando } from './Carregando'
 import { Dialogo } from './Dialogo'
 import { HorariosPorDia } from './HorariosPorDia'
+import { Aviso } from './Aviso'
 
 const DIAS_A_FRENTE = 30
 
@@ -48,7 +49,7 @@ export function RemarcarDialogo({ atendimento, onRemarcado, onFechar }: Props) {
         {formatarDataHora(atendimento.inicio)}. {atendimento.solicitante_nome} precisa aceitar o novo horário.
       </p>
       {erroCarga && !horarios ? (
-        <p className="aviso erro" role="alert">{erroCarga}</p>
+        <Aviso tipo="erro">{erroCarga}</Aviso>
       ) : !horarios ? (
         <Carregando />
       ) : horarios.length === 0 ? (
@@ -65,7 +66,7 @@ export function RemarcarDialogo({ atendimento, onRemarcado, onFechar }: Props) {
           {escolhido.local ? ` (${escolhido.local})` : ''}
         </p>
       )}
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
       <div className="acoes-form">
         <button type="button" className="botao" onClick={propor} disabled={!escolhido || enviando}>
           {enviando ? 'Enviando…' : 'Propor este horário'}

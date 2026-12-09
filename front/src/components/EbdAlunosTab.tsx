@@ -9,6 +9,8 @@ import { Carregando } from './Carregando'
 import { Dialogo } from './Dialogo'
 import { DialogoConfirmar } from './DialogoConfirmar'
 import { SeletorMembro } from './SeletorMembro'
+import { Selo } from './Selo'
+import { Aviso } from './Aviso'
 
 interface Props {
   classeId: string
@@ -76,7 +78,7 @@ function AdicionarAlunoDialogo({
           />
         )}
 
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Adicionando…' : 'Adicionar aluno'}
@@ -119,7 +121,7 @@ export function EbdAlunosTab({ classeId, ativa, onMudou }: Props) {
     }
   }
 
-  if (erro && !alunos) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !alunos) return <Aviso tipo="erro">{erro}</Aviso>
   if (!alunos) return <Carregando />
 
   return (
@@ -142,10 +144,10 @@ export function EbdAlunosTab({ classeId, ativa, onMudou }: Props) {
         </button>
       </div>
 
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
 
-      <div className="tabela-wrap" aria-busy={carregando}>
+      <div className="tabela-wrap cartoes" aria-busy={carregando}>
         <table>
           <thead>
             <tr>
@@ -159,14 +161,14 @@ export function EbdAlunosTab({ classeId, ativa, onMudou }: Props) {
           <tbody>
             {alunos.map((a) => (
               <tr key={a.id}>
-                <td>{a.nome}</td>
-                <td>{a.membro_id ? 'Membro' : 'Visitante'}</td>
-                <td>{formatarData(a.entrou_em)}</td>
-                <td>
+                <td data-rotulo="<tr> <th>Nome">{a.nome}</td>
+                <td data-rotulo="Vínculo">{a.membro_id ? 'Membro' : 'Visitante'}</td>
+                <td data-rotulo="Entrou em">{formatarData(a.entrou_em)}</td>
+                <td data-rotulo="Situação">
                   {a.saiu_em ? (
-                    <span className="selo">Saiu em {formatarData(a.saiu_em)}</span>
+                    <Selo>Saiu em {formatarData(a.saiu_em)}</Selo>
                   ) : (
-                    <span className="selo ativo">Ativo</span>
+                    <Selo tom="ok">Ativo</Selo>
                   )}
                 </td>
                 <td className="acoes">

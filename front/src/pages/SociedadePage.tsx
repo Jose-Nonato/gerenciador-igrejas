@@ -7,6 +7,8 @@ import { ReunioesTab } from '../components/ReunioesTab'
 import { SociosTab } from '../components/SociosTab'
 import { SIGLA } from '../rotulos'
 import { useCarga } from '../useCarga'
+import { Abas } from '../components/Abas'
+import { Aviso } from '../components/Aviso'
 
 const ABAS = [
   { id: 'socios', rotulo: 'Sócios' },
@@ -27,7 +29,7 @@ export function SociedadePage() {
   if (erro && !sociedade) {
     return (
       <section className="pagina">
-        <p className="aviso erro" role="alert">{erro}</p>
+        <Aviso tipo="erro">{erro}</Aviso>
         <Link to="/sociedades">← Sociedades</Link>
       </section>
     )
@@ -44,29 +46,12 @@ export function SociedadePage() {
         {SIGLA[sociedade.sigla]} · {sociedade.total_socios} {sociedade.total_socios === 1 ? 'sócio' : 'sócios'}
       </p>
 
-      <div className="abas" role="tablist" aria-label="Seções da sociedade">
-        {ABAS.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            role="tab"
-            id={`aba-${a.id}`}
-            aria-selected={aba === a.id}
-            aria-controls={`painel-${a.id}`}
-            className={aba === a.id ? 'aba ativa' : 'aba'}
-            onClick={() => setParams({ aba: a.id }, { replace: true })}
-          >
-            {a.rotulo}
-          </button>
-        ))}
-      </div>
-
-      <div role="tabpanel" id={`painel-${aba}`} aria-labelledby={`aba-${aba}`} className="painel">
-        {aba === 'socios' && <SociosTab sociedadeId={id} onMudou={recarregar} />}
-        {aba === 'lideranca' && <LiderancaTab sociedadeId={id} />}
-        {aba === 'reunioes' && <ReunioesTab sociedadeId={id} />}
-        {aba === 'frequencia' && <FrequenciaTab sociedadeId={id} />}
-      </div>
+      <Abas abas={ABAS} ativa={aba} rotulo="Seções da sociedade" onMudar={(id) => setParams({ aba: id }, { replace: true })}>
+          {aba === 'socios' && <SociosTab sociedadeId={id} onMudou={recarregar} />}
+          {aba === 'lideranca' && <LiderancaTab sociedadeId={id} />}
+          {aba === 'reunioes' && <ReunioesTab sociedadeId={id} />}
+          {aba === 'frequencia' && <FrequenciaTab sociedadeId={id} />}
+      </Abas>
     </section>
   )
 }

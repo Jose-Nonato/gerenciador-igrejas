@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { Aviso } from './Aviso'
 
 interface Props {
   aberto: boolean
@@ -45,7 +46,7 @@ export function DialogoConfirmar({
     >
       <h2 id="dialogo-titulo">{titulo}</h2>
       <div className="dialogo-corpo">{children}</div>
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
       <div className="acoes-form">
         <button type="button" className="botao perigo" onClick={onConfirmar} disabled={ocupado}>
           {ocupado ? rotuloOcupado : rotuloConfirmar}

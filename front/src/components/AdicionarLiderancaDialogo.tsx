@@ -8,6 +8,7 @@ import { CampoSelect } from './CampoSelect'
 import { Dialogo } from './Dialogo'
 import { SeletorMembro } from './SeletorMembro'
 import { hojeLocal as hoje } from '../formatar'
+import { Aviso } from './Aviso'
 
 interface Props {
   sociedadeId: string
@@ -86,7 +87,7 @@ export function AdicionarLiderancaDialogo({ sociedadeId, onAdicionada, onFechar 
           onChange={(e) => setInicio(e.target.value)}
           ajuda="A pessoa precisa ser membro da igreja, mas não precisa ser sócia da sociedade."
         />
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Salvando…' : 'Adicionar'}

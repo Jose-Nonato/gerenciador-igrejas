@@ -6,15 +6,24 @@ interface Props {
   children: ReactNode
 }
 
-/** Moldura das telas públicas (login, recuperação e redefinição de senha). */
+/** Moldura das telas públicas (login, recuperação, redefinição e troca obrigatória de senha). */
 export function CartaoAuth({ titulo, subtitulo, children }: Props) {
   return (
     <main className="auth-pagina">
       <section className="auth-cartao">
-        <p className="marca">Gerenciador de Igrejas</p>
-        <h1>{titulo}</h1>
-        {subtitulo && <p className="subtitulo">{subtitulo}</p>}
-        {children}
+        <div className="auth-marca">
+          <img
+            src="/brand/logo-ipb-branco.png"
+            alt="Primeira Igreja Presbiteriana de Itajaí"
+            width="637"
+            height="120"
+          />
+        </div>
+        <div className="auth-corpo">
+          <h1>{titulo}</h1>
+          {subtitulo && <p className="subtitulo">{subtitulo}</p>}
+          {children}
+        </div>
       </section>
     </main>
   )

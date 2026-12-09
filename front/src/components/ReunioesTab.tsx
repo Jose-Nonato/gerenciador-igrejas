@@ -3,12 +3,13 @@ import { sociedadesApi } from '../api/endpoints'
 import { formatarData } from '../formatar'
 import { useCarga } from '../useCarga'
 import { Carregando } from './Carregando'
+import { Aviso } from './Aviso'
 
 export function ReunioesTab({ sociedadeId }: { sociedadeId: string }) {
   const aviso = (useLocation().state as { aviso?: string } | null)?.aviso
   const { dados: reunioes, erro } = useCarga(() => sociedadesApi.reunioes(sociedadeId), [sociedadeId])
 
-  if (erro && !reunioes) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !reunioes) return <Aviso tipo="erro">{erro}</Aviso>
   if (!reunioes) return <Carregando />
 
   return (
@@ -20,9 +21,9 @@ export function ReunioesTab({ sociedadeId }: { sociedadeId: string }) {
         <Link to={`/sociedades/${sociedadeId}/reunioes/nova`} className="botao">Nova reunião</Link>
       </div>
 
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
 
-      <div className="tabela-wrap">
+      <div className="tabela-wrap cartoes">
         <table>
           <thead>
             <tr>
@@ -37,11 +38,11 @@ export function ReunioesTab({ sociedadeId }: { sociedadeId: string }) {
           <tbody>
             {reunioes.map((r) => (
               <tr key={r.id}>
-                <td>{formatarData(r.data)}</td>
-                <td>{r.tema ?? '—'}</td>
-                <td>{r.presentes}</td>
-                <td>{r.ausentes}</td>
-                <td>{r.justificados}</td>
+                <td data-rotulo="<tr> <th>Data">{formatarData(r.data)}</td>
+                <td data-rotulo="Tema">{r.tema ?? '—'}</td>
+                <td data-rotulo="Presentes">{r.presentes}</td>
+                <td data-rotulo="Ausentes">{r.ausentes}</td>
+                <td data-rotulo="Justificados">{r.justificados}</td>
                 <td className="acoes">
                   <Link
                     to={`/sociedades/${sociedadeId}/reunioes/${r.id}`}

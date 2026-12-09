@@ -7,6 +7,7 @@ import { Carregando } from '../components/Carregando'
 import { NovaSociedadeDialogo } from '../components/NovaSociedadeDialogo'
 import { SIGLA, SIGLAS } from '../rotulos'
 import { useAcessoSociedades } from '../useAcessoSociedades'
+import { Aviso } from '../components/Aviso'
 
 export function SociedadesPage() {
   const [sociedades, setSociedades] = useState<Sociedade[] | null>(null)
@@ -25,7 +26,7 @@ export function SociedadesPage() {
     }
   }, [])
 
-  if (erro) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro) return <Aviso tipo="erro">{erro}</Aviso>
   if (!sociedades) return <Carregando />
 
   const existentes = new Set(sociedades.map((s) => s.sigla))

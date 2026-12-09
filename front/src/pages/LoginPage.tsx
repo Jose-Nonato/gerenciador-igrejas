@@ -4,6 +4,8 @@ import { ApiError } from '../api/client'
 import { useAuth } from '../auth/useAuth'
 import { CartaoAuth } from '../components/CartaoAuth'
 import { Campo } from '../components/Campo'
+import { CampoSenha } from '../components/CampoSenha'
+import { Aviso } from '../components/Aviso'
 
 interface EstadoRota {
   de?: string
@@ -41,7 +43,7 @@ export function LoginPage() {
   return (
     <CartaoAuth titulo="Entrar" subtitulo="Acesse com o e-mail cadastrado na sua igreja.">
       {(estado.aviso ?? avisoSessao) && (
-        <p className="aviso sucesso" role="status">{estado.aviso ?? avisoSessao}</p>
+        <Aviso tipo="sucesso">{estado.aviso ?? avisoSessao}</Aviso>
       )}
       <form onSubmit={enviar} noValidate>
         <Campo
@@ -53,15 +55,14 @@ export function LoginPage() {
           required
           autoFocus
         />
-        <Campo
+        <CampoSenha
           rotulo="Senha"
-          type="password"
           autoComplete="current-password"
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
           required
         />
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <button type="submit" className="botao" disabled={enviando || !email || !senha}>
           {enviando ? 'Entrando…' : 'Entrar'}
         </button>

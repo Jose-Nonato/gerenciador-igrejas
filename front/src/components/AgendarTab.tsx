@@ -9,6 +9,8 @@ import { CampoSelect } from './CampoSelect'
 import { Carregando } from './Carregando'
 import { Dialogo } from './Dialogo'
 import { HorariosPorDia } from './HorariosPorDia'
+import { Aviso } from './Aviso'
+import { EstadoVazio } from './EstadoVazio'
 
 const DIAS_A_FRENTE = 30
 const MAX_ASSUNTO = 2000
@@ -71,7 +73,7 @@ function PedidoDialogo({
             Só você e {oficialNome} veem o que escrever aqui. {assunto.length} de {MAX_ASSUNTO} caracteres.
           </small>
         </div>
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Enviando…' : 'Enviar pedido'}
@@ -95,11 +97,11 @@ export function AgendarTab({ onSolicitado }: { onSolicitado: () => void }) {
   )
   const [escolhido, setEscolhido] = useState<Horario | null>(null)
 
-  if (erroOficiais && !oficiais) return <p className="aviso erro" role="alert">{erroOficiais}</p>
+  if (erroOficiais && !oficiais) return <Aviso tipo="erro">{erroOficiais}</Aviso>
   if (!oficiais) return <Carregando />
 
   if (oficiais.length === 0) {
-    return <p className="vazio-texto">Nenhum pastor ou presbítero abriu horários de atendimento ainda.</p>
+    return <EstadoVazio titulo="Nenhum pastor ou presbítero abriu horários de atendimento ainda." />
   }
 
   const oficial = oficiais.find((o) => o.id === oficialId)
@@ -117,7 +119,7 @@ export function AgendarTab({ onSolicitado }: { onSolicitado: () => void }) {
 
       {oficial && (
         <>
-          {erroHorarios && <p className="aviso erro" role="alert">{erroHorarios}</p>}
+          {erroHorarios && <Aviso tipo="erro">{erroHorarios}</Aviso>}
           {carregando ? (
             <Carregando />
           ) : (horarios ?? []).length === 0 ? (

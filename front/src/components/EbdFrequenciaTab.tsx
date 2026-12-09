@@ -4,6 +4,7 @@ import { hojeLocal } from '../formatar'
 import { useCarga } from '../useCarga'
 import { Campo } from './Campo'
 import { Carregando } from './Carregando'
+import { Aviso } from './Aviso'
 
 function percentual(v: number | null): string {
   return v === null ? '—' : `${v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`
@@ -40,8 +41,8 @@ export function EbdFrequenciaTab({ classeId }: { classeId: string }) {
         </div>
       </div>
 
-      {periodoInvalido && <p className="aviso erro" role="alert">A data inicial não pode ser depois da final.</p>}
-      {erro && !periodoInvalido && <p className="aviso erro" role="alert">{erro}</p>}
+      {periodoInvalido && <Aviso tipo="erro">A data inicial não pode ser depois da final.</Aviso>}
+      {erro && !periodoInvalido && <Aviso tipo="erro">{erro}</Aviso>}
       {!dados && !erro && <Carregando />}
 
       {dados && (
@@ -50,7 +51,7 @@ export function EbdFrequenciaTab({ classeId }: { classeId: string }) {
             {dados.total_aulas} {dados.total_aulas === 1 ? 'aula' : 'aulas'} no período. O percentual conta os presentes
             sobre as aulas com presença lançada; as demais aparecem em “Sem registro”.
           </p>
-          <div className="tabela-wrap" aria-busy={carregando}>
+          <div className="tabela-wrap cartoes" aria-busy={carregando}>
             <table>
               <thead>
                 <tr>
@@ -65,12 +66,12 @@ export function EbdFrequenciaTab({ classeId }: { classeId: string }) {
               <tbody>
                 {dados.alunos.map((a) => (
                   <tr key={a.aluno_id}>
-                    <td>{a.nome}</td>
-                    <td>{a.presentes}</td>
-                    <td>{a.ausentes}</td>
-                    <td>{a.justificados}</td>
-                    <td>{a.sem_registro}</td>
-                    <td><strong>{percentual(a.percentual_presenca)}</strong></td>
+                    <td data-rotulo="<tr> <th>Aluno">{a.nome}</td>
+                    <td data-rotulo="Presentes">{a.presentes}</td>
+                    <td data-rotulo="Ausentes">{a.ausentes}</td>
+                    <td data-rotulo="Justificados">{a.justificados}</td>
+                    <td data-rotulo="Sem registro">{a.sem_registro}</td>
+                    <td data-rotulo="Frequência"><strong>{percentual(a.percentual_presenca)}</strong></td>
                   </tr>
                 ))}
                 {dados.alunos.length === 0 && (

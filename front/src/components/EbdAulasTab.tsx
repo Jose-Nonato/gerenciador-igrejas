@@ -3,12 +3,13 @@ import { ebdApi } from '../api/endpoints'
 import { formatarData } from '../formatar'
 import { useCarga } from '../useCarga'
 import { Carregando } from './Carregando'
+import { Aviso } from './Aviso'
 
 export function EbdAulasTab({ classeId, ativa }: { classeId: string; ativa: boolean }) {
   const aviso = (useLocation().state as { aviso?: string } | null)?.aviso
   const { dados: aulas, erro } = useCarga(() => ebdApi.aulas(classeId), [classeId])
 
-  if (erro && !aulas) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !aulas) return <Aviso tipo="erro">{erro}</Aviso>
   if (!aulas) return <Carregando />
 
   return (
@@ -20,9 +21,9 @@ export function EbdAulasTab({ classeId, ativa }: { classeId: string; ativa: bool
         {ativa && <Link to={`/ebd/${classeId}/aulas/nova`} className="botao">Nova aula</Link>}
       </div>
 
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
 
-      <div className="tabela-wrap">
+      <div className="tabela-wrap cartoes">
         <table>
           <thead>
             <tr>
@@ -37,11 +38,11 @@ export function EbdAulasTab({ classeId, ativa }: { classeId: string; ativa: bool
           <tbody>
             {aulas.map((a) => (
               <tr key={a.id}>
-                <td>{formatarData(a.data)}</td>
-                <td>{a.licao ?? '—'}</td>
-                <td>{a.presentes}</td>
-                <td>{a.ausentes}</td>
-                <td>{a.justificados}</td>
+                <td data-rotulo="<tr> <th>Data">{formatarData(a.data)}</td>
+                <td data-rotulo="Lição">{a.licao ?? '—'}</td>
+                <td data-rotulo="Presentes">{a.presentes}</td>
+                <td data-rotulo="Ausentes">{a.ausentes}</td>
+                <td data-rotulo="Justificados">{a.justificados}</td>
                 <td className="acoes">
                   <Link
                     to={`/ebd/${classeId}/aulas/${a.id}`}

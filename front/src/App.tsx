@@ -8,6 +8,7 @@ import { ComunicadosPage } from './pages/ComunicadosPage'
 import { EditarMembroPage } from './pages/EditarMembroPage'
 import { FichaMembroPage } from './pages/FichaMembroPage'
 import { EsqueciSenhaPage } from './pages/EsqueciSenhaPage'
+import { EstilosPage } from './pages/EstilosPage'
 import { GerenciarComunicadosPage } from './pages/GerenciarComunicadosPage'
 import { InicioPage } from './pages/InicioPage'
 import { LoginPage } from './pages/LoginPage'
@@ -28,6 +29,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          {import.meta.env.DEV && <Route path="/_estilos" element={<EstilosPage />} />}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/esqueci-senha" element={<EsqueciSenhaPage />} />
           <Route path="/redefinir-senha" element={<RedefinirSenhaPage />} />

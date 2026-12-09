@@ -10,6 +10,10 @@ import { EventoForm } from '../components/EventoForm'
 import { formatarData } from '../formatar'
 import { eventosPermitidos } from '../regrasEventos'
 import { ESTADO_CIVIL, FORMA_RECEPCAO, OFICIO, PERFIL, ROL, SEXO, SITUACAO, STATUS_USUARIO, TIPO_EVENTO } from '../rotulos'
+import { Selo } from '../components/Selo'
+import { tomSituacao, tomStatusUsuario } from '../tons'
+import { Aviso } from '../components/Aviso'
+import { EstadoVazio } from '../components/EstadoVazio'
 
 function Dado({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
@@ -69,7 +73,7 @@ export function FichaMembroPage() {
   if (erroCarga) {
     return (
       <section className="pagina">
-        <p className="aviso erro" role="alert">{erroCarga}</p>
+        <Aviso tipo="erro">{erroCarga}</Aviso>
         <Link to="/membros">← Voltar ao rol</Link>
       </section>
     )
@@ -90,14 +94,14 @@ export function FichaMembroPage() {
         <div>
           <h1>{membro.nome}</h1>
           <p className="subtitulo">
-            Nº {membro.numero_rol ?? '—'} · {ROL[membro.rol]} · <span className={`selo ${membro.situacao}`}>{SITUACAO[membro.situacao]}</span>
+            Nº {membro.numero_rol ?? '—'} · {ROL[membro.rol]} · <Selo tom={tomSituacao(membro.situacao)}>{SITUACAO[membro.situacao]}</Selo>
             {membro.oficio !== 'nenhum' && <> · {OFICIO[membro.oficio]}</>}
           </p>
         </div>
         <Link to={`/membros/${membro.id}/editar`} className="botao secundario">Editar dados</Link>
       </div>
 
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
 
       <section aria-labelledby="titulo-dados" className="cartao">
         <h2 id="titulo-dados">Dados cadastrais</h2>
@@ -132,7 +136,7 @@ export function FichaMembroPage() {
             <Dado rotulo="E-mail da conta">{membro.acesso.email}</Dado>
             <Dado rotulo="Perfil">{PERFIL[membro.acesso.perfil]}</Dado>
             <Dado rotulo="Situação da conta">
-              <span className={`selo status-${membro.acesso.status}`}>{STATUS_USUARIO[membro.acesso.status]}</span>
+              <Selo tom={tomStatusUsuario(membro.acesso.status)}>{STATUS_USUARIO[membro.acesso.status]}</Selo>
             </Dado>
           </dl>
         ) : (
@@ -170,7 +174,7 @@ export function FichaMembroPage() {
         )}
 
         {linhaDoTempo.length === 0 ? (
-          <p className="vazio-texto">Nenhum evento registrado.</p>
+          <EstadoVazio titulo="Nenhum evento registrado." />
         ) : (
           <ol className="linha-do-tempo">
             {linhaDoTempo.map((ev) => (

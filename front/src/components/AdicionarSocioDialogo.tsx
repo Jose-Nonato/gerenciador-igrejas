@@ -7,6 +7,7 @@ import { Campo } from './Campo'
 import { CampoSelect } from './CampoSelect'
 import { Dialogo } from './Dialogo'
 import { SeletorMembro } from './SeletorMembro'
+import { Aviso } from './Aviso'
 
 interface Props {
   sociedadeId: string
@@ -77,7 +78,7 @@ export function AdicionarSocioDialogo({ sociedadeId, onAdicionado, onFechar }: P
           />
         )}
 
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Adicionando…' : 'Adicionar sócio'}

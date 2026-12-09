@@ -9,6 +9,9 @@ import { ConvidarUsuarioDialogo } from '../components/ConvidarUsuarioDialogo'
 import { GerenciarUsuarioDialogo } from '../components/GerenciarUsuarioDialogo'
 import { formatarDataHora } from '../formatar'
 import { PERFIL, STATUS_USUARIO } from '../rotulos'
+import { Selo } from '../components/Selo'
+import { tomStatusUsuario } from '../tons'
+import { Aviso } from '../components/Aviso'
 
 export function UsuariosPage() {
   const { usuario: eu } = useAuth()
@@ -47,7 +50,7 @@ export function UsuariosPage() {
     }
   }, [versao])
 
-  if (erro) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro) return <Aviso tipo="erro">{erro}</Aviso>
   if (!usuarios) return <Carregando />
 
   const ordenados = [...usuarios].sort((a, b) => a.email.localeCompare(b.email))
@@ -82,9 +85,9 @@ export function UsuariosPage() {
         )}
       </div>
       {!ehAdmin && <p className="subtitulo">Somente o administrador pode convidar e alterar usuários.</p>}
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
 
-      <div className="tabela-wrap">
+      <div className="tabela-wrap cartoes">
         <table>
           <thead>
             <tr>
@@ -99,14 +102,14 @@ export function UsuariosPage() {
           <tbody>
             {ordenados.map((u) => (
               <tr key={u.id}>
-                <td>
+                <td data-rotulo="<tr> <th>E-mail">
                   {u.email}
                   {u.id === eu?.id && <span className="ajuda"> (você)</span>}
                 </td>
-                <td>{PERFIL[u.perfil]}</td>
-                <td><span className={`selo status-${u.status}`}>{STATUS_USUARIO[u.status]}</span></td>
-                <td>{u.membro_id ? (nomes[u.membro_id] ?? '…') : '—'}</td>
-                <td>{formatarDataHora(u.ultimo_acesso)}</td>
+                <td data-rotulo="Perfil">{PERFIL[u.perfil]}</td>
+                <td data-rotulo="Status"><Selo tom={tomStatusUsuario(u.status)}>{STATUS_USUARIO[u.status]}</Selo></td>
+                <td data-rotulo="Membro vinculado">{u.membro_id ? (nomes[u.membro_id] ?? '…') : '—'}</td>
+                <td data-rotulo="Último acesso">{formatarDataHora(u.ultimo_acesso)}</td>
                 {ehAdmin && (
                   <td className="acoes">
                     <button

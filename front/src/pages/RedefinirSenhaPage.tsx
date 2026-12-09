@@ -3,7 +3,8 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ApiError } from '../api/client'
 import { authApi } from '../api/endpoints'
 import { CartaoAuth } from '../components/CartaoAuth'
-import { Campo } from '../components/Campo'
+import { CampoSenha } from '../components/CampoSenha'
+import { Aviso } from '../components/Aviso'
 
 const MIN_SENHA = 8
 
@@ -20,9 +21,7 @@ export function RedefinirSenhaPage() {
   if (!token) {
     return (
       <CartaoAuth titulo="Link inválido">
-        <p className="aviso erro" role="alert">
-          O link está incompleto. Use o endereço completo enviado por e-mail ou peça um novo.
-        </p>
+        <Aviso tipo="erro">O link está incompleto. Use o endereço completo enviado por e-mail ou peça um novo.</Aviso>
         <p className="rodape-cartao">
           <Link to="/esqueci-senha">Pedir novo link</Link>
         </p>
@@ -48,9 +47,8 @@ export function RedefinirSenhaPage() {
   return (
     <CartaoAuth titulo="Definir nova senha">
       <form onSubmit={enviar} noValidate>
-        <Campo
+        <CampoSenha
           rotulo="Nova senha"
-          type="password"
           autoComplete="new-password"
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
@@ -58,15 +56,14 @@ export function RedefinirSenhaPage() {
           required
           autoFocus
         />
-        <Campo
+        <CampoSenha
           rotulo="Confirmar nova senha"
-          type="password"
           autoComplete="new-password"
           value={confirma}
           onChange={(e) => setConfirma(e.target.value)}
           required
         />
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <button type="submit" className="botao" disabled={enviando || !senha || !confirma}>
           {enviando ? 'Salvando…' : 'Salvar senha'}
         </button>

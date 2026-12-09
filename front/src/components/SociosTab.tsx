@@ -11,6 +11,8 @@ import { AdicionarSocioDialogo } from './AdicionarSocioDialogo'
 import { Carregando } from './Carregando'
 import { DialogoConfirmar } from './DialogoConfirmar'
 import { EditarSocioDialogo } from './EditarSocioDialogo'
+import { Selo } from './Selo'
+import { Aviso } from './Aviso'
 
 interface Props {
   sociedadeId: string
@@ -49,7 +51,7 @@ export function SociosTab({ sociedadeId, onMudou }: Props) {
     }
   }
 
-  if (erro && !socios) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !socios) return <Aviso tipo="erro">{erro}</Aviso>
   if (!socios) return <Carregando />
 
   return (
@@ -71,10 +73,10 @@ export function SociosTab({ sociedadeId, onMudou }: Props) {
         </button>
       </div>
 
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
 
-      <div className="tabela-wrap" aria-busy={carregando}>
+      <div className="tabela-wrap cartoes" aria-busy={carregando}>
         <table>
           <thead>
             <tr>
@@ -88,20 +90,20 @@ export function SociosTab({ sociedadeId, onMudou }: Props) {
           <tbody>
             {socios.map((s) => (
               <tr key={s.id}>
-                <td>
+                <td data-rotulo="<tr> <th>Nome">
                   {s.membro_id && verFichas ? (
                     <Link to={`/membros/${s.membro_id}`} className="link-nome">{s.nome}</Link>
                   ) : (
                     s.nome
                   )}
                 </td>
-                <td>{TIPO_SOCIO[s.tipo]}</td>
-                <td>{formatarData(s.entrou_em)}</td>
-                <td>
+                <td data-rotulo="Tipo">{TIPO_SOCIO[s.tipo]}</td>
+                <td data-rotulo="Entrou em">{formatarData(s.entrou_em)}</td>
+                <td data-rotulo="Situação">
                   {s.saiu_em ? (
-                    <span className="selo">Saiu em {formatarData(s.saiu_em)}</span>
+                    <Selo>Saiu em {formatarData(s.saiu_em)}</Selo>
                   ) : (
-                    <span className="selo ativo">Ativo</span>
+                    <Selo tom="ok">Ativo</Selo>
                   )}
                 </td>
                 <td className="acoes">

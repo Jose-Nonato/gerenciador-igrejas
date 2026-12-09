@@ -7,6 +7,7 @@ import { ESTADO_CIVIL, OFICIO, ROL, SEXO, SITUACAO } from '../rotulos'
 import { Campo } from './Campo'
 import { CampoSelect } from './CampoSelect'
 import { hojeLocal as hoje } from '../formatar'
+import { Aviso } from './Aviso'
 
 const NOVA_FAMILIA = '__nova'
 
@@ -247,8 +248,8 @@ export function MembroForm({ membro, rotuloSalvar, onSalvar }: Props) {
         </div>
       </fieldset>
 
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
-      <div className="acoes-form">
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
+      <div className="acoes-form acoes-fixas">
         <button type="submit" className="botao" disabled={enviando}>
           {enviando ? 'Salvando…' : rotuloSalvar}
         </button>

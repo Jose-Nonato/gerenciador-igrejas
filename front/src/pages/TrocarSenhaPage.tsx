@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { ApiError } from '../api/client'
 import { authApi } from '../api/endpoints'
 import { useAuth } from '../auth/useAuth'
-import { Campo } from '../components/Campo'
+import { CampoSenha } from '../components/CampoSenha'
+import { CartaoAuth } from '../components/CartaoAuth'
+import { Aviso } from '../components/Aviso'
 
 const MIN_SENHA = 8
 
@@ -41,33 +43,30 @@ export function TrocarSenhaPage() {
 
   const formulario = (
     <form onSubmit={enviar} noValidate className="formulario">
-      <Campo
+      <CampoSenha
         rotulo="Senha atual"
-        type="password"
         autoComplete="current-password"
         value={atual}
         onChange={(e) => setAtual(e.target.value)}
         required
         autoFocus
       />
-      <Campo
+      <CampoSenha
         rotulo="Nova senha"
-        type="password"
         autoComplete="new-password"
         value={nova}
         onChange={(e) => setNova(e.target.value)}
         ajuda={`Mínimo de ${MIN_SENHA} caracteres, diferente da atual.`}
         required
       />
-      <Campo
+      <CampoSenha
         rotulo="Confirmar nova senha"
-        type="password"
         autoComplete="new-password"
         value={confirma}
         onChange={(e) => setConfirma(e.target.value)}
         required
       />
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
       <button type="submit" className="botao" disabled={enviando || !atual || !nova || !confirma}>
         {enviando ? 'Salvando…' : 'Alterar senha'}
       </button>
@@ -77,19 +76,17 @@ export function TrocarSenhaPage() {
   // Troca obrigatória: tela cheia, sem menu (o backend recusa qualquer outra rota até a troca)
   if (obrigatoria) {
     return (
-      <main className="auth-pagina">
-        <section className="auth-cartao">
-          <p className="marca">Gerenciador de Igrejas</p>
-          <h1>Defina uma nova senha</h1>
-          <p className="subtitulo">Por segurança, você precisa trocar a senha provisória antes de continuar.</p>
-          {formulario}
-          <p className="rodape-cartao">
-            <button type="button" className="link" onClick={sair}>
-              Sair
-            </button>
-          </p>
-        </section>
-      </main>
+      <CartaoAuth
+        titulo="Defina uma nova senha"
+        subtitulo="Por segurança, você precisa trocar a senha provisória antes de continuar."
+      >
+        {formulario}
+        <p className="rodape-cartao">
+          <button type="button" className="link" onClick={sair}>
+            Sair
+          </button>
+        </p>
+      </CartaoAuth>
     )
   }
 

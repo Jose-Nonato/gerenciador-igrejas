@@ -2,6 +2,8 @@ import { agendaOficialApi } from '../api/endpoints'
 import { MES_ABREVIADO } from '../rotulos'
 import { useCarga } from '../useCarga'
 import { Carregando } from './Carregando'
+import { Aviso } from './Aviso'
+import { EstadoVazio } from './EstadoVazio'
 
 function rotuloMes(mes: string): string {
   const [ano, numero] = mes.split('-')
@@ -12,14 +14,14 @@ function rotuloMes(mes: string): string {
 export function RelatorioTab() {
   const { dados, erro } = useCarga(() => agendaOficialApi.relatorio(), [])
 
-  if (erro && !dados) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !dados) return <Aviso tipo="erro">{erro}</Aviso>
   if (!dados) return <Carregando />
 
   const soma = (campo: 'total' | 'realizados' | 'faltas' | 'cancelados' | 'recusados' | 'em_andamento') =>
     dados.reduce((acc, m) => acc + m[campo], 0)
 
   if (soma('total') === 0) {
-    return <p className="vazio-texto">Nenhuma conversa nos últimos 12 meses.</p>
+    return <EstadoVazio titulo="Nenhuma conversa nos últimos 12 meses." />
   }
 
   return (

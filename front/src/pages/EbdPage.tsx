@@ -7,6 +7,8 @@ import { Carregando } from '../components/Carregando'
 import { Dialogo } from '../components/Dialogo'
 import { useAcessoEbd } from '../useAcessoEbd'
 import { useCarga } from '../useCarga'
+import { Selo } from '../components/Selo'
+import { Aviso } from '../components/Aviso'
 
 function NovaClasseDialogo({ onCriada, onFechar }: { onCriada: () => void; onFechar: () => void }) {
   const [nome, setNome] = useState('')
@@ -39,7 +41,7 @@ function NovaClasseDialogo({ onCriada, onFechar }: { onCriada: () => void; onFec
           maxLength={100}
           ajuda="Ex.: Adolescentes, 12 a 17 anos."
         />
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Criando…' : 'Criar classe'}
@@ -58,7 +60,7 @@ export function EbdPage() {
   const { dados: classes, erro, recarregar } = useCarga(() => ebdApi.listar(), [])
   const [criando, setCriando] = useState(false)
 
-  if (erro && !classes) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !classes) return <Aviso tipo="erro">{erro}</Aviso>
   if (!classes) return <Carregando />
 
   return (
@@ -84,7 +86,7 @@ export function EbdPage() {
             <Link key={c.id} to={`/ebd/${c.id}`} className="atalho">
               <strong>
                 {c.nome}
-                {!c.ativa && <span className="selo selo-imagem">Desativada</span>}
+                {!c.ativa && <Selo className="selo-imagem">Desativada</Selo>}
               </strong>
               <span>{c.faixa_etaria ?? 'Sem faixa etária'}</span>
               <span>

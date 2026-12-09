@@ -9,6 +9,11 @@ import { PublicarComunicadoDialogo } from '../components/PublicarComunicadoDialo
 import { formatarDataHora } from '../formatar'
 import { CATEGORIA, STATUS_POST, rotuloPublico } from '../rotulos'
 import { useCarga } from '../useCarga'
+import { Selo } from '../components/Selo'
+import { tomStatusPost } from '../tons'
+import { Paginacao } from '../components/Paginacao'
+import { Aviso } from '../components/Aviso'
+import { CabecalhoPagina } from '../components/CabecalhoPagina'
 
 const POR_PAGINA = 15
 
@@ -71,7 +76,7 @@ export function GerenciarComunicadosPage() {
   if (erro && !dados) {
     return (
       <section className="pagina">
-        <p className="aviso erro" role="alert">{erro}</p>
+        <Aviso tipo="erro">{erro}</Aviso>
         <Link to="/comunicados">← Comunicados</Link>
       </section>
     )
@@ -83,13 +88,11 @@ export function GerenciarComunicadosPage() {
 
   return (
     <section className="pagina">
-      <p className="migalha">
-        <Link to="/comunicados">← Comunicados</Link>
-      </p>
-      <div className="titulo-linha">
-        <h1>Gerenciar comunicados</h1>
-        <Link to="/comunicados/novo" className="botao">Novo comunicado</Link>
-      </div>
+      <CabecalhoPagina
+        titulo="Gerenciar comunicados"
+        voltarPara={{ para: '/comunicados', rotulo: 'Comunicados' }}
+        acoes={<Link to="/comunicados/novo" className="botao">Novo comunicado</Link>}
+      />
 
       <div className="filtros">
         <div className="campo">
@@ -126,10 +129,10 @@ export function GerenciarComunicadosPage() {
         </div>
       </div>
 
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
-      {(erroAcao || erro) && <p className="aviso erro" role="alert">{erroAcao ?? erro}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
+      {(erroAcao || erro) && <Aviso tipo="erro">{erroAcao ?? erro}</Aviso>}
 
-      <div className="tabela-wrap" aria-busy={carregando}>
+      <div className="tabela-wrap cartoes" aria-busy={carregando}>
         <table>
           <thead>
             <tr>
@@ -144,14 +147,14 @@ export function GerenciarComunicadosPage() {
           <tbody>
             {dados.items.map((c) => (
               <tr key={c.id}>
-                <td className="titulo-celula">
+                <td data-rotulo="<tr> <th>Título" className="titulo-celula">
                   {c.titulo}
-                  {c.tem_imagem && <span className="selo selo-imagem" title="Este comunicado tem imagem">Imagem</span>}
+                  {c.tem_imagem && <Selo className="selo-imagem" title="Este comunicado tem imagem">Imagem</Selo>}
                 </td>
-                <td>{CATEGORIA[c.categoria]}</td>
-                <td>{rotuloPublico(c)}</td>
-                <td><span className={`selo post-${c.status}`}>{STATUS_POST[c.status]}</span></td>
-                <td>{quando(c)}</td>
+                <td data-rotulo="Categoria">{CATEGORIA[c.categoria]}</td>
+                <td data-rotulo="Público">{rotuloPublico(c)}</td>
+                <td data-rotulo="Situação"><Selo tom={tomStatusPost(c.status)}>{STATUS_POST[c.status]}</Selo></td>
+                <td data-rotulo="Publicação">{quando(c)}</td>
                 <td className="acoes">
                   <Link to={`/comunicados/${c.id}/editar`} className="botao secundario pequeno" aria-label={`Editar ${c.titulo}`}>
                     Editar
@@ -198,18 +201,13 @@ export function GerenciarComunicadosPage() {
         </table>
       </div>
 
-      <div className="paginacao">
-        <span>{total} {total === 1 ? 'comunicado' : 'comunicados'}</span>
-        <div>
-          <button type="button" className="botao secundario" disabled={pagina === 0 || carregando} onClick={() => setPagina((p) => p - 1)}>
-            Anterior
-          </button>
-          <span className="pagina-atual">Página {pagina + 1} de {paginas}</span>
-          <button type="button" className="botao secundario" disabled={pagina + 1 >= paginas || carregando} onClick={() => setPagina((p) => p + 1)}>
-            Próxima
-          </button>
-        </div>
-      </div>
+      <Paginacao
+        pagina={pagina}
+        paginas={paginas}
+        resumo={`${total} ${total === 1 ? 'comunicado' : 'comunicados'}`}
+        carregando={carregando}
+        onMudar={setPagina}
+      />
 
       {publicando && (
         <PublicarComunicadoDialogo

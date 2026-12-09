@@ -4,6 +4,7 @@ import { ApiError } from '../api/client'
 import { authApi } from '../api/endpoints'
 import { CartaoAuth } from '../components/CartaoAuth'
 import { Campo } from '../components/Campo'
+import { Aviso } from '../components/Aviso'
 
 export function EsqueciSenhaPage() {
   const [email, setEmail] = useState('')
@@ -29,10 +30,8 @@ export function EsqueciSenhaPage() {
     return (
       <CartaoAuth titulo="Verifique seu e-mail">
         {/* O backend responde igual exista ou não o e-mail; a mensagem também não revela isso */}
-        <p className="aviso sucesso" role="status">
-          Se o e-mail estiver cadastrado, enviamos um link para redefinir a senha. Ele vale por 24 horas e só pode
-          ser usado uma vez.
-        </p>
+        <Aviso tipo="sucesso">Se o e-mail estiver cadastrado, enviamos um link para redefinir a senha. Ele vale por 24 horas e só pode
+          ser usado uma vez.</Aviso>
         <p className="rodape-cartao">
           <Link to="/login">Voltar ao login</Link>
         </p>
@@ -52,7 +51,7 @@ export function EsqueciSenhaPage() {
           required
           autoFocus
         />
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <button type="submit" className="botao" disabled={enviando || !email}>
           {enviando ? 'Enviando…' : 'Enviar link'}
         </button>

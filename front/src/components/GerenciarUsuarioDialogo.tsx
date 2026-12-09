@@ -7,6 +7,7 @@ import { Campo } from './Campo'
 import { CampoSelect } from './CampoSelect'
 import { Dialogo } from './Dialogo'
 import { SeletorMembro } from './SeletorMembro'
+import { Aviso } from './Aviso'
 
 // Estados que o admin pode atribuir; convite_pendente só nasce do convite
 const STATUS_ATRIBUIVEIS: StatusUsuario[] = ['ativo', 'bloqueado', 'desativado']
@@ -141,9 +142,7 @@ export function GerenciarUsuarioDialogo({
         />
 
         {derrubaSessoes && (
-          <p className="aviso atencao" role="status">
-            Alterar e-mail, perfil ou bloquear/desativar encerra as sessões abertas deste usuário.
-          </p>
+          <Aviso tipo="atencao">Alterar e-mail, perfil ou bloquear/desativar encerra as sessões abertas deste usuário.</Aviso>
         )}
         {link && (
           <input
@@ -155,8 +154,8 @@ export function GerenciarUsuarioDialogo({
             style={{ width: '100%', marginBottom: '0.75rem' }}
           />
         )}
-        {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
 
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando || !alterado}>

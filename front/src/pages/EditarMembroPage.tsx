@@ -8,6 +8,7 @@ import { Carregando } from '../components/Carregando'
 import { DialogoConfirmar } from '../components/DialogoConfirmar'
 import { MembroForm } from '../components/MembroForm'
 import { podeExcluirMembro } from '../permissoes'
+import { Aviso } from '../components/Aviso'
 
 export function EditarMembroPage() {
   const { id } = useParams<{ id: string }>()
@@ -47,7 +48,7 @@ export function EditarMembroPage() {
   if (erroCarga) {
     return (
       <section className="pagina estreita-media">
-        <p className="aviso erro" role="alert">{erroCarga}</p>
+        <Aviso tipo="erro">{erroCarga}</Aviso>
         <Link to="/membros">← Voltar ao rol</Link>
       </section>
     )

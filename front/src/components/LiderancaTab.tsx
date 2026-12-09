@@ -11,6 +11,8 @@ import { AdicionarLiderancaDialogo } from './AdicionarLiderancaDialogo'
 import { Campo } from './Campo'
 import { Carregando } from './Carregando'
 import { DialogoConfirmar } from './DialogoConfirmar'
+import { Selo } from './Selo'
+import { Aviso } from './Aviso'
 
 const nomeDoCargo = (l: Lideranca) => (l.cargo === 'outro' ? (l.cargo_descricao ?? CARGO.outro) : CARGO[l.cargo])
 
@@ -47,7 +49,7 @@ export function LiderancaTab({ sociedadeId }: { sociedadeId: string }) {
     }
   }
 
-  if (erro && !itens) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !itens) return <Aviso tipo="erro">{erro}</Aviso>
   if (!itens) return <Carregando />
 
   return (
@@ -71,14 +73,14 @@ export function LiderancaTab({ sociedadeId }: { sociedadeId: string }) {
         )}
       </div>
 
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
 
       {!gestor && (
         <p className="ajuda">Somente o administrador e o pastor alteram a diretoria.</p>
       )}
 
-      <div className="tabela-wrap" aria-busy={carregando}>
+      <div className="tabela-wrap cartoes" aria-busy={carregando}>
         <table>
           <thead>
             <tr>
@@ -92,16 +94,16 @@ export function LiderancaTab({ sociedadeId }: { sociedadeId: string }) {
           <tbody>
             {itens.map((l) => (
               <tr key={l.id}>
-                <td>{nomeDoCargo(l)}</td>
-                <td>
+                <td data-rotulo="<tr> <th>Cargo">{nomeDoCargo(l)}</td>
+                <td data-rotulo="Nome">
                   {verFichas ? <Link to={`/membros/${l.membro_id}`} className="link-nome">{l.nome}</Link> : l.nome}
                 </td>
-                <td>{formatarData(l.inicio)}</td>
-                <td>
+                <td data-rotulo="Início">{formatarData(l.inicio)}</td>
+                <td data-rotulo="Situação">
                   {l.fim ? (
-                    <span className="selo">Até {formatarData(l.fim)}</span>
+                    <Selo>Até {formatarData(l.fim)}</Selo>
                   ) : (
-                    <span className="selo ativo">Em exercício</span>
+                    <Selo tom="ok">Em exercício</Selo>
                   )}
                 </td>
                 <td className="acoes">

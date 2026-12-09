@@ -10,6 +10,9 @@ import { Carregando } from './Carregando'
 import { BloqueiosSecao } from './BloqueiosSecao'
 import { Dialogo } from './Dialogo'
 import { DialogoConfirmar } from './DialogoConfirmar'
+import { Selo } from './Selo'
+import { Aviso } from './Aviso'
+import { EstadoVazio } from './EstadoVazio'
 
 const DURACOES = [15, 20, 30, 45, 60, 90]
 const hm = (t: string) => t.slice(0, 5)
@@ -84,7 +87,7 @@ function NovaJanelaDialogo({ onCriada, onFechar }: { onCriada: () => void; onFec
           maxLength={255}
           ajuda="Ex.: gabinete pastoral, ou o link da chamada."
         />
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Salvando…' : 'Salvar janela'}
@@ -130,7 +133,7 @@ export function DisponibilidadeTab() {
     }
   }
 
-  if (erro && !dados) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !dados) return <Aviso tipo="erro">{erro}</Aviso>
   if (!dados) return <Carregando />
 
   return (
@@ -141,12 +144,12 @@ export function DisponibilidadeTab() {
           Nova janela
         </button>
       </div>
-      {erroAcao && <p className="aviso erro" role="alert">{erroAcao}</p>}
+      {erroAcao && <Aviso tipo="erro">{erroAcao}</Aviso>}
 
       {dados.length === 0 ? (
-        <p className="vazio-texto">Você ainda não abriu nenhum horário de atendimento.</p>
+        <EstadoVazio titulo="Você ainda não abriu nenhum horário de atendimento." />
       ) : (
-        <div className="tabela-wrap" aria-busy={carregando}>
+        <div className="tabela-wrap cartoes" aria-busy={carregando}>
           <table>
             <thead>
               <tr>
@@ -161,16 +164,16 @@ export function DisponibilidadeTab() {
             <tbody>
               {dados.map((d) => (
                 <tr key={d.id}>
-                  <td>{DIA_SEMANA[d.dia_semana]}</td>
-                  <td>
+                  <td data-rotulo="<tr> <th>Dia">{DIA_SEMANA[d.dia_semana]}</td>
+                  <td data-rotulo="Horário">
                     {hm(d.hora_inicio)} às {hm(d.hora_fim)}
                   </td>
-                  <td>{d.duracao_min} min</td>
-                  <td>
+                  <td data-rotulo="Duração">{d.duracao_min} min</td>
+                  <td data-rotulo="Onde">
                     {MODALIDADE[d.modalidade]}
                     {d.local ? ` · ${d.local}` : ''}
                   </td>
-                  <td>{d.ativa ? <span className="selo ativo">Ativa</span> : <span className="selo">Pausada</span>}</td>
+                  <td data-rotulo="Situação">{d.ativa ? <Selo tom="ok">Ativa</Selo> : <Selo>Pausada</Selo>}</td>
                   <td className="acoes">
                     <button type="button" className="botao secundario" onClick={() => alternar(d)}>
                       {d.ativa ? 'Pausar' : 'Reativar'}

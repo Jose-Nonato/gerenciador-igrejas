@@ -6,6 +6,9 @@ import { useCarga } from '../useCarga'
 import { Campo } from './Campo'
 import { Carregando } from './Carregando'
 import { Dialogo } from './Dialogo'
+import { Selo } from './Selo'
+import { Aviso } from './Aviso'
+import { EstadoVazio } from './EstadoVazio'
 
 function NovoBloqueioDialogo({
   onCriado,
@@ -47,7 +50,7 @@ function NovoBloqueioDialogo({
           maxLength={200}
           ajuda="Só você vê. Ex.: férias, congresso."
         />
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Salvando…' : 'Salvar ausência'}
@@ -78,7 +81,7 @@ export function BloqueiosSecao() {
     }
   }
 
-  if (erro && !dados) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !dados) return <Aviso tipo="erro">{erro}</Aviso>
   if (!dados) return <Carregando />
 
   return (
@@ -91,13 +94,13 @@ export function BloqueiosSecao() {
       </div>
       <p className="subtitulo">Nos dias de ausência ninguém consegue pedir conversa com você.</p>
 
-      {aviso && <p className="aviso atencao" role="status">{aviso}</p>}
-      {erroAcao && <p className="aviso erro" role="alert">{erroAcao}</p>}
+      {aviso && <Aviso tipo="atencao">{aviso}</Aviso>}
+      {erroAcao && <Aviso tipo="erro">{erroAcao}</Aviso>}
 
       {dados.length === 0 ? (
-        <p className="vazio-texto">Nenhuma ausência marcada.</p>
+        <EstadoVazio titulo="Nenhuma ausência marcada." />
       ) : (
-        <div className="tabela-wrap">
+        <div className="tabela-wrap cartoes">
           <table>
             <thead>
               <tr>
@@ -110,13 +113,13 @@ export function BloqueiosSecao() {
             <tbody>
               {dados.map((b) => (
                 <tr key={b.id}>
-                  <td>{b.de === b.ate ? formatarData(b.de) : `${formatarData(b.de)} a ${formatarData(b.ate)}`}</td>
-                  <td>{b.motivo ?? '—'}</td>
-                  <td>
+                  <td data-rotulo="<tr> <th>Período">{b.de === b.ate ? formatarData(b.de) : `${formatarData(b.de)} a ${formatarData(b.ate)}`}</td>
+                  <td data-rotulo="Motivo">{b.motivo ?? '—'}</td>
+                  <td data-rotulo="Conversas no período">
                     {b.atendimentos_afetados === 0 ? (
                       '—'
                     ) : (
-                      <span className="selo status-atendimento-remarcacao">{b.atendimentos_afetados} em aberto</span>
+                      <Selo tom="atencao">{b.atendimentos_afetados} em aberto</Selo>
                     )}
                   </td>
                   <td className="acoes">

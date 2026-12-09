@@ -4,6 +4,7 @@ import { comunicadosApi } from '../api/endpoints'
 import type { Comunicado } from '../api/types'
 import { Campo } from './Campo'
 import { Dialogo } from './Dialogo'
+import { Aviso } from './Aviso'
 
 /** Valor para <input type="datetime-local"> (horário local), daqui a `minutos`. */
 function localDaqui(minutos: number): string {
@@ -68,7 +69,7 @@ export function PublicarComunicadoDialogo({ comunicado, onPublicado, onFechar }:
             ajuda="Aparece no mural a partir desse horário (no fuso do seu navegador)."
           />
         )}
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Salvando…' : agendar ? 'Agendar' : 'Publicar agora'}

@@ -8,6 +8,10 @@ import { DialogoConfirmar } from '../components/DialogoConfirmar'
 import { formatarData } from '../formatar'
 import { podeExcluirMembro } from '../permissoes'
 import { OFICIO, PERFIL, ROL, SITUACAO, STATUS_USUARIO } from '../rotulos'
+import { Selo } from '../components/Selo'
+import { tomSituacao, tomStatusUsuario } from '../tons'
+import { Paginacao } from '../components/Paginacao'
+import { Aviso } from '../components/Aviso'
 
 const POR_PAGINA = 20
 
@@ -120,7 +124,7 @@ export function MembrosPage() {
         </div>
       </div>
 
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
 
       <div className="filtros">
         <div className="campo">
@@ -161,9 +165,9 @@ export function MembrosPage() {
         </div>
       </div>
 
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
 
-      <div className="tabela-wrap" aria-busy={carregando}>
+      <div className="tabela-wrap cartoes" aria-busy={carregando}>
         <table>
           <thead>
             <tr>
@@ -181,21 +185,21 @@ export function MembrosPage() {
           <tbody>
             {dados?.items.map((m) => (
               <tr key={m.id}>
-                <td>{m.numero_rol ?? '—'}</td>
-                <td><Link to={`/membros/${m.id}`} className="link-nome">{m.nome}</Link></td>
-                <td>{ROL[m.rol]}</td>
-                <td><span className={`selo ${m.situacao}`}>{SITUACAO[m.situacao]}</span></td>
-                <td>{OFICIO[m.oficio]}</td>
-                <td>{formatarData(m.data_nascimento)}</td>
-                <td>{m.telefone ?? '—'}</td>
-                <td>
+                <td data-rotulo="<tr> <th>Nº">{m.numero_rol ?? '—'}</td>
+                <td data-rotulo="Nome"><Link to={`/membros/${m.id}`} className="link-nome">{m.nome}</Link></td>
+                <td data-rotulo="Rol">{ROL[m.rol]}</td>
+                <td data-rotulo="Situação"><Selo tom={tomSituacao(m.situacao)}>{SITUACAO[m.situacao]}</Selo></td>
+                <td data-rotulo="Ofício">{OFICIO[m.oficio]}</td>
+                <td data-rotulo="Nascimento">{formatarData(m.data_nascimento)}</td>
+                <td data-rotulo="Telefone">{m.telefone ?? '—'}</td>
+                <td data-rotulo="Acesso">
                   {m.acesso ? (
-                    <span
-                      className={`selo status-${m.acesso.status}`}
+                    <Selo
+                      tom={tomStatusUsuario(m.acesso.status)}
                       title={`${m.acesso.email} · ${PERFIL[m.acesso.perfil]}`}
                     >
                       {STATUS_USUARIO[m.acesso.status]}
-                    </span>
+                    </Selo>
                   ) : (
                     <span className="ajuda">Sem acesso</span>
                   )}
@@ -226,18 +230,13 @@ export function MembrosPage() {
         </table>
       </div>
 
-      <div className="paginacao">
-        <span>{total} {total === 1 ? 'membro' : 'membros'}</span>
-        <div>
-          <button type="button" className="botao secundario" disabled={pagina === 0 || carregando} onClick={() => setPagina((p) => p - 1)}>
-            Anterior
-          </button>
-          <span className="pagina-atual">Página {pagina + 1} de {paginas}</span>
-          <button type="button" className="botao secundario" disabled={pagina + 1 >= paginas || carregando} onClick={() => setPagina((p) => p + 1)}>
-            Próxima
-          </button>
-        </div>
-      </div>
+      <Paginacao
+        pagina={pagina}
+        paginas={paginas}
+        resumo={`${total} ${total === 1 ? 'membro' : 'membros'}`}
+        carregando={carregando}
+        onMudar={setPagina}
+      />
 
       <DialogoConfirmar
         aberto={alvo !== null}

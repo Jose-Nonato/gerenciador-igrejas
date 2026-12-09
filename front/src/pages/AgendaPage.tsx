@@ -5,6 +5,8 @@ import { AtendimentosLista } from '../components/AtendimentosLista'
 import { DisponibilidadeTab } from '../components/DisponibilidadeTab'
 import { RelatorioTab } from '../components/RelatorioTab'
 import { ehOficial } from '../permissoes'
+import { Abas } from '../components/Abas'
+import { EstadoVazio } from '../components/EstadoVazio'
 
 type AbaId = 'agendar' | 'meus' | 'recebidos' | 'disponibilidade' | 'relatorio'
 
@@ -44,7 +46,7 @@ export function AgendaPage() {
     return (
       <section className="pagina">
         <h1>Agenda de conversas</h1>
-        <p className="vazio-texto">Sua conta não está ligada a um membro. Peça à secretaria para vinculá-la.</p>
+        <EstadoVazio titulo="Sua conta não está ligada a um membro. Peça à secretaria para vinculá-la." />
       </section>
     )
   }
@@ -54,30 +56,13 @@ export function AgendaPage() {
       <h1>Agenda de conversas</h1>
       <p className="subtitulo">Converse com o pastor ou com um presbítero. O assunto é sigiloso.</p>
 
-      <div className="abas" role="tablist" aria-label="Seções da agenda">
-        {abas.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            role="tab"
-            id={`aba-${a.id}`}
-            aria-selected={aba === a.id}
-            aria-controls={`painel-${a.id}`}
-            className={aba === a.id ? 'aba ativa' : 'aba'}
-            onClick={() => ir(a.id)}
-          >
-            {a.rotulo}
-          </button>
-        ))}
-      </div>
-
-      <div role="tabpanel" id={`painel-${aba}`} aria-labelledby={`aba-${aba}`} className="painel">
-        {aba === 'agendar' && <AgendarTab onSolicitado={() => ir('meus')} />}
-        {aba === 'meus' && <AtendimentosLista papel="solicitante" />}
-        {aba === 'recebidos' && <AtendimentosLista papel="oficial" />}
-        {aba === 'disponibilidade' && <DisponibilidadeTab />}
-        {aba === 'relatorio' && <RelatorioTab />}
-      </div>
+      <Abas abas={abas} ativa={aba} rotulo="Seções da agenda" onMudar={ir}>
+          {aba === 'agendar' && <AgendarTab onSolicitado={() => ir('meus')} />}
+          {aba === 'meus' && <AtendimentosLista papel="solicitante" />}
+          {aba === 'recebidos' && <AtendimentosLista papel="oficial" />}
+          {aba === 'disponibilidade' && <DisponibilidadeTab />}
+          {aba === 'relatorio' && <RelatorioTab />}
+      </Abas>
     </section>
   )
 }

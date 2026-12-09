@@ -10,6 +10,7 @@ import { ImagemComunicado } from '../components/ImagemComunicado'
 import { CATEGORIA, PUBLICO } from '../rotulos'
 import { useAcessoSociedades } from '../useAcessoSociedades'
 import { useCarga } from '../useCarga'
+import { Aviso } from '../components/Aviso'
 
 const MAX_CORPO = 10000
 const MAX_IMAGEM_MB = 5
@@ -114,9 +115,7 @@ function Formulario({ comunicado, sociedades, gestor }: Props) {
   return (
     <form onSubmit={(e) => salvar(e)} noValidate>
       {comunicado?.status === 'publicado' && (
-        <p className="aviso atencao" role="status">
-          Este comunicado já está publicado: as alterações aparecem no mural assim que você salvar.
-        </p>
+        <Aviso tipo="atencao">Este comunicado já está publicado: as alterações aparecem no mural assim que você salvar.</Aviso>
       )}
       <Campo rotulo="Título *" value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={200} required autoFocus />
       <div className="grade">
@@ -184,8 +183,8 @@ function Formulario({ comunicado, sociedades, gestor }: Props) {
         )}
       </div>
 
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
-      <div className="acoes-form">
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
+      <div className="acoes-form acoes-fixas">
         <button type="submit" className="botao" disabled={enviando}>
           {enviando ? 'Salvando…' : comunicado ? 'Salvar alterações' : 'Salvar rascunho'}
         </button>
@@ -211,7 +210,7 @@ export function ComunicadoFormPage() {
   if (erro) {
     return (
       <section className="pagina estreita-media">
-        <p className="aviso erro" role="alert">{erro}</p>
+        <Aviso tipo="erro">{erro}</Aviso>
         <Link to="/comunicados/gerenciar">← Voltar</Link>
       </section>
     )

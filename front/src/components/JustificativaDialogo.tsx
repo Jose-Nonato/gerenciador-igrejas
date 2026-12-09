@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ApiError } from '../api/client'
 import { Dialogo } from './Dialogo'
+import { Aviso } from './Aviso'
 
 interface Props {
   titulo: string
@@ -38,7 +39,7 @@ export function JustificativaDialogo({ titulo, texto, rotuloConfirmar, onConfirm
           <textarea id="j-motivo" rows={3} value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={500} autoFocus />
           <small className="ajuda">O motivo é mostrado à outra pessoa.</small>
         </div>
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao perigo" disabled={enviando}>
             {enviando ? 'Enviando…' : rotuloConfirmar}

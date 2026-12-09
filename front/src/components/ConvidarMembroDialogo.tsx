@@ -6,6 +6,7 @@ import { PERFIL } from '../rotulos'
 import { Campo } from './Campo'
 import { CampoSelect } from './CampoSelect'
 import { Dialogo } from './Dialogo'
+import { Aviso } from './Aviso'
 
 interface Props {
   membro: Membro
@@ -59,7 +60,7 @@ export function ConvidarMembroDialogo({ membro, onConvidado, onFechar }: Props) 
             <option key={v} value={v}>{r}</option>
           ))}
         </CampoSelect>
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Enviando…' : 'Enviar convite'}

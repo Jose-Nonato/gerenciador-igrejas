@@ -8,6 +8,12 @@ import { formatarDataHora } from '../formatar'
 import { CATEGORIA, rotuloPublico } from '../rotulos'
 import { useAcessoSociedades } from '../useAcessoSociedades'
 import { useCarga } from '../useCarga'
+import { Selo } from '../components/Selo'
+import { tomCategoria } from '../tons'
+import { Paginacao } from '../components/Paginacao'
+import { Aviso } from '../components/Aviso'
+import { EstadoVazio } from '../components/EstadoVazio'
+import { CabecalhoPagina } from '../components/CabecalhoPagina'
 
 const POR_PAGINA = 10
 
@@ -25,12 +31,14 @@ export function ComunicadosPage() {
 
   return (
     <section className="pagina estreita-media">
-      <div className="titulo-linha">
-        <h1>Comunicados</h1>
-        {(gestor || temAcesso) && (
-          <Link to="/comunicados/gerenciar" className="botao secundario">Gerenciar comunicados</Link>
-        )}
-      </div>
+      <CabecalhoPagina
+        titulo="Comunicados"
+        acoes={
+          (gestor || temAcesso) && (
+            <Link to="/comunicados/gerenciar" className="botao secundario">Gerenciar comunicados</Link>
+          )
+        }
+      />
 
       <div className="campo filtro-unico">
         <label htmlFor="f-categoria">Categoria</label>
@@ -49,19 +57,19 @@ export function ComunicadosPage() {
         </select>
       </div>
 
-      {erro && !dados && <p className="aviso erro" role="alert">{erro}</p>}
+      {erro && !dados && <Aviso tipo="erro">{erro}</Aviso>}
       {!dados && !erro && <Carregando />}
 
       {dados && (
         <div aria-busy={carregando}>
           {dados.items.length === 0 ? (
-            <p className="vazio-texto">Nenhum comunicado por enquanto.</p>
+            <EstadoVazio titulo="Nenhum comunicado por enquanto." />
           ) : (
             <div className="mural">
               {dados.items.map((c) => (
                 <article key={c.id} className="comunicado">
                   <div className="comunicado-topo">
-                    <span className={`selo categoria-${c.categoria}`}>{CATEGORIA[c.categoria]}</span>
+                    <Selo tom={tomCategoria(c.categoria)}>{CATEGORIA[c.categoria]}</Selo>
                     <span className="ajuda">{rotuloPublico(c)}</span>
                   </div>
                   <h2>{c.titulo}</h2>
@@ -77,18 +85,15 @@ export function ComunicadosPage() {
           )}
 
           {total > POR_PAGINA && (
-            <div className="paginacao">
-              <span>{total} comunicados</span>
-              <div>
-                <button type="button" className="botao secundario" disabled={pagina === 0 || carregando} onClick={() => setPagina((p) => p - 1)}>
-                  Mais recentes
-                </button>
-                <span className="pagina-atual">Página {pagina + 1} de {paginas}</span>
-                <button type="button" className="botao secundario" disabled={pagina + 1 >= paginas || carregando} onClick={() => setPagina((p) => p + 1)}>
-                  Mais antigos
-                </button>
-              </div>
-            </div>
+            <Paginacao
+              pagina={pagina}
+              paginas={paginas}
+              resumo={`${total} comunicados`}
+              carregando={carregando}
+              rotuloAnterior="Mais recentes"
+              rotuloProxima="Mais antigos"
+              onMudar={setPagina}
+            />
           )}
         </div>
       )}

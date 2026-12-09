@@ -8,6 +8,9 @@ import { useCarga } from '../useCarga'
 import { Carregando } from './Carregando'
 import { JustificativaDialogo } from './JustificativaDialogo'
 import { RemarcarDialogo } from './RemarcarDialogo'
+import { Selo } from './Selo'
+import { tomAtendimento } from '../tons'
+import { Aviso } from './Aviso'
 
 interface Props {
   /** `solicitante`: os pedidos que eu fiz. `oficial`: os que recebi como pastor ou presbítero. */
@@ -40,7 +43,7 @@ export function AtendimentosLista({ papel }: Props) {
     }
   }
 
-  if (erro && !dados) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !dados) return <Aviso tipo="erro">{erro}</Aviso>
   if (!dados) return <Carregando />
 
   return (
@@ -59,14 +62,14 @@ export function AtendimentosLista({ papel }: Props) {
         </div>
       </div>
 
-      {erroAcao && <p className="aviso erro" role="alert">{erroAcao}</p>}
+      {erroAcao && <Aviso tipo="erro">{erroAcao}</Aviso>}
 
       {dados.length === 0 ? (
         <p className="vazio-texto">
           {oficial ? 'Nenhum pedido de conversa recebido.' : 'Você ainda não pediu nenhuma conversa.'}
         </p>
       ) : (
-        <div className="tabela-wrap" aria-busy={carregando}>
+        <div className="tabela-wrap cartoes" aria-busy={carregando}>
           <table>
             <thead>
               <tr>
@@ -83,13 +86,13 @@ export function AtendimentosLista({ papel }: Props) {
                 const jaPassou = new Date(a.inicio).getTime() <= agora
                 return (
                   <tr key={a.id}>
-                    <td>{formatarDataHora(a.inicio)}</td>
+                    <td data-rotulo="<tr> <th>Quando">{formatarDataHora(a.inicio)}</td>
                     <td>{oficial ? a.solicitante_nome : a.oficial_nome}</td>
-                    <td>
+                    <td data-rotulo="Onde">
                       {MODALIDADE[a.modalidade]}
                       {a.local ? ` · ${a.local}` : ''}
                     </td>
-                    <td>
+                    <td data-rotulo="Assunto">
                       {CATEGORIA_ATENDIMENTO[a.categoria]}
                       {a.assunto && (
                         <>
@@ -98,8 +101,8 @@ export function AtendimentosLista({ papel }: Props) {
                         </>
                       )}
                     </td>
-                    <td>
-                      <span className={`selo status-atendimento-${a.status}`}>{STATUS_ATENDIMENTO[a.status]}</span>
+                    <td data-rotulo="Situação">
+                      <Selo tom={tomAtendimento(a.status)}>{STATUS_ATENDIMENTO[a.status]}</Selo>
                       {a.status === 'remarcacao' && a.proposta_inicio && (
                         <>
                           <br />

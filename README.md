@@ -3,24 +3,67 @@
 Sistema para gestão de igrejas (rol de membros, famílias, histórico eclesiástico e acesso por perfil).
 Backend em `back/` (FastAPI + PostgreSQL) e frontend em `front/` (React + TypeScript + Vite).
 
-## Backend
+## Como levantar o projeto
 
-### Requisitos
+Comandos para o PowerShell (Windows). Em Linux/macOS só muda a ativação do ambiente virtual
+e a cópia do arquivo (`source .venv/bin/activate` e `cp`).
+
+### Pré-requisitos
 - Python 3.14
-- PostgreSQL acessível (o driver é o `pg8000`)
+- Node.js 24 (com npm)
+- PostgreSQL rodando e um usuário que possa criar bancos
 
-### Instalação
-```bash
+### 1. Criar o banco
+As migrações criam as tabelas, mas **o banco em si precisa existir**:
+```powershell
+psql -U postgres -c "CREATE DATABASE gerenciador"
+```
+Sem o `psql` no PATH, crie o banco `gerenciador` pelo pgAdmin.
+
+### 2. Preparar o backend
+```powershell
 cd back
 python -m venv .venv
-.venv/Scripts/activate          # Windows (Linux/macOS: source .venv/bin/activate)
+.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
+Copy-Item .env.example .env
 ```
+Edite o `back/.env`: ponha a senha do Postgres em `DATABASE_URL` e um segredo em `JWT_SECRET`.
+Para gerar o segredo:
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(64))"
+```
+Se o PowerShell bloquear a ativação, rode `Set-ExecutionPolicy -Scope Process RemoteSigned` antes.
 
-`requirements.txt` lista as dependências diretas; `requirements.lock.txt` guarda o
-`pip freeze` completo do ambiente de desenvolvimento, para reproduzir versões exatas.
+### 3. Subir a API (terminal 1, em `back/`, com o ambiente ativado)
+```powershell
+uvicorn main:app --reload
+```
+Na primeira subida as tabelas são criadas. A documentação da API fica em `http://localhost:8000/docs`.
 
-### Configuração (`back/.env`, nunca versionado)
+### 4. Criar os usuários (outro terminal, em `back/`, com o ambiente ativado)
+Para uma igreja de verdade, com o primeiro administrador (a senha é pedida no terminal):
+```powershell
+python -m scripts.criar_igreja --nome "Igreja Presbiteriana X" --email admin@exemplo.com
+```
+Ou, **só em desenvolvimento**, uma igreja de teste com um usuário de cada perfil:
+```powershell
+python -m scripts.semear_teste --forcar
+```
+Cria `admin@teste.org`, `pastor@teste.org`, `presbitero@teste.org` e `maria@teste.org`; a senha está
+em [back/scripts/semear_teste.py](back/scripts/semear_teste.py). Como ela é pública, nunca use esse
+script num banco com dados reais (o `--forcar` é exigido quando o banco não termina em `_test`).
+
+### 5. Subir o frontend (terminal 2)
+```powershell
+cd front
+npm install
+npm run dev
+```
+Abra `http://localhost:3000`. A URL da API vem de `front/.env.development`
+(`VITE_API_URL=http://localhost:8000`). Mais detalhes em [front/README.md](front/README.md).
+
+## Configuração do backend (`back/.env`, nunca versionado)
 | Variável | Obrigatória | Descrição |
 |---|---|---|
 | `DATABASE_URL` | sim | ex.: `postgresql+pg8000://usuario:senha@localhost:5432/gerenciador` |
@@ -45,7 +88,7 @@ pip install -r requirements-dev.txt
 | `AGENDADOR_INTERVALO_SEGUNDOS` | não | de quanto em quanto tempo o agendador roda, padrão 900 |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | não | sem `SMTP_HOST` os e-mails só são registrados no log |
 
-### Banco de dados
+## Banco de dados
 O schema é gerenciado pelo Alembic. **Ao iniciar, a API aplica as migrações pendentes sozinha**
 (`alembic upgrade head`), então basta subir o backend. Se a migração falhar, a API não sobe.
 
@@ -54,21 +97,7 @@ O schema é gerenciado pelo Alembic. **Ao iniciar, a API aplica as migrações p
 - Rodar à mão continua funcionando: `cd back && alembic upgrade head`.
 - Só migra para frente. Reverter (`alembic downgrade`) é sempre manual.
 
-### Primeira igreja e administrador
-```bash
-cd back
-python -m scripts.criar_igreja --nome "Igreja Presbiteriana X" --email admin@exemplo.com
-```
-A senha é pedida no terminal.
-
-### Executar
-```bash
-cd back
-uvicorn main:app --reload
-```
-Documentação interativa em `http://localhost:8000/docs`.
-
-### Agenda de conversas e agendador embutido
+## Agenda de conversas e agendador embutido
 Os e-mails de pedido, confirmação, recusa, remarcação e cancelamento saem na hora. O **lembrete**
 de uma conversa confirmada (para o membro e para o oficial) sai pelo **agendador embutido na API**:
 ao subir, a API passa a rodar a tarefa sozinha a cada `AGENDADOR_INTERVALO_SEGUNDOS` (padrão 900, ou
@@ -82,21 +111,17 @@ python -m scripts.enviar_lembretes
 ```
 Os e-mails não levam o assunto da conversa, que é sigiloso. Sem `SMTP_HOST` eles só vão para o log.
 
-### Testes
+## Testes
 ```bash
 cd back
 pytest
 ```
 Os testes usam um banco próprio, `<banco>_test`, que é **recriado a cada execução**
-(o banco de desenvolvimento não é tocado). O usuário do `DATABASE_URL` precisa poder criar bancos.
+(o banco de desenvolvimento não é tocado; o que houver no `_test` é apagado). O usuário do
+`DATABASE_URL` precisa poder criar bancos.
 
-## Frontend
-```bash
-cd front
-npm install
-npm run dev      # http://localhost:3000
-```
-Veja [front/README.md](front/README.md). O backend precisa estar rodando em `http://localhost:8000` (ou ajuste `VITE_API_URL`).
+`requirements.txt` lista as dependências diretas; `requirements.lock.txt` guarda o `pip freeze`
+completo do ambiente de desenvolvimento, para reproduzir versões exatas.
 
 ## Arquitetura do backend
 `views` (rotas) → `controllers` (regras de negócio) → `repositories` (acesso a dados),

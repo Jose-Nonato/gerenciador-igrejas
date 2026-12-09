@@ -8,6 +8,8 @@ import { Carregando } from './Carregando'
 import { Dialogo } from './Dialogo'
 import { DialogoConfirmar } from './DialogoConfirmar'
 import { SeletorMembro } from './SeletorMembro'
+import { Selo } from './Selo'
+import { Aviso } from './Aviso'
 
 interface Props {
   classeId: string
@@ -59,7 +61,7 @@ function AdicionarProfessorDialogo({
         <p className="ajuda">
           O professor passa a ver e cuidar desta classe quando o cadastro dele estiver vinculado a um usuário do sistema.
         </p>
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Adicionando…' : 'Adicionar professor'}
@@ -102,7 +104,7 @@ export function EbdProfessoresTab({ classeId, ativa, gestor, onMudou }: Props) {
     }
   }
 
-  if (erro && !professores) return <p className="aviso erro" role="alert">{erro}</p>
+  if (erro && !professores) return <Aviso tipo="erro">{erro}</Aviso>
   if (!professores) return <Carregando />
 
   return (
@@ -127,10 +129,10 @@ export function EbdProfessoresTab({ classeId, ativa, gestor, onMudou }: Props) {
         )}
       </div>
 
-      {aviso && <p className="aviso sucesso" role="status">{aviso}</p>}
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {aviso && <Aviso tipo="sucesso">{aviso}</Aviso>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
 
-      <div className="tabela-wrap" aria-busy={carregando}>
+      <div className="tabela-wrap cartoes" aria-busy={carregando}>
         <table>
           <thead>
             <tr>
@@ -143,13 +145,13 @@ export function EbdProfessoresTab({ classeId, ativa, gestor, onMudou }: Props) {
           <tbody>
             {professores.map((p) => (
               <tr key={p.id}>
-                <td>{p.nome}</td>
-                <td>{formatarData(p.inicio)}</td>
-                <td>
+                <td data-rotulo="<tr> <th>Nome">{p.nome}</td>
+                <td data-rotulo="Desde">{formatarData(p.inicio)}</td>
+                <td data-rotulo="Situação">
                   {p.fim ? (
-                    <span className="selo">Até {formatarData(p.fim)}</span>
+                    <Selo>Até {formatarData(p.fim)}</Selo>
                   ) : (
-                    <span className="selo ativo">Em exercício</span>
+                    <Selo tom="ok">Em exercício</Selo>
                   )}
                 </td>
                 {gestor && (

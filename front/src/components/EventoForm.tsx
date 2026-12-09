@@ -6,6 +6,7 @@ import { FORMA_RECEPCAO, SITUACAO, TIPO_EVENTO } from '../rotulos'
 import { Campo } from './Campo'
 import { CampoSelect } from './CampoSelect'
 import { hojeLocal as hoje } from '../formatar'
+import { Aviso } from './Aviso'
 
 const vazioParaNulo = (v: string) => (v.trim() === '' ? null : v.trim())
 
@@ -116,7 +117,7 @@ export function EventoForm({ membro, onRegistrar, onCancelar }: Props) {
         <textarea id="ev-obs" rows={3} value={observacao} onChange={(e) => setObservacao(e.target.value)} />
       </div>
 
-      {erro && <p className="aviso erro" role="alert">{erro}</p>}
+      {erro && <Aviso tipo="erro">{erro}</Aviso>}
       <div className="acoes-form">
         <button type="submit" className="botao" disabled={enviando}>
           {enviando ? 'Registrando…' : 'Registrar evento'}

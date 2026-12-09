@@ -1,0 +1,107 @@
+/*
+  Tokens de design — identidade da Primeira Igreja Presbiteriana de Itajaí.
+  Verde-floresta medido na logo oficial: #004828.
+  Regra: nenhuma cor, raio ou espaço fixo fora deste arquivo.
+  O escuro está declarado duas vezes (preferência do sistema e escolha manual) porque o CSS não
+  permite reaproveitar um bloco entre @media e seletor de atributo.
+*/
+:root {
+  /* marca */
+  --primaria: #004828;
+  --primaria-hover: #00331c;
+  --primaria-suave: #e6f0ea;
+  --sobre-primaria: #ffffff;
+
+  /* superfícies e texto */
+  --fundo: #f6f7f5;
+  --superficie: #ffffff;
+  --borda: #d9dfdb;
+  --texto: #18211c;
+  --texto-suave: #58655d;
+
+  /* barra superior */
+  --topo-fundo: #004828;
+  --topo-texto: #ffffff;
+  --topo-texto-suave: rgba(255, 255, 255, 0.78);
+
+  /* semânticas */
+  --erro: #a61b1b;
+  --erro-fundo: #fdecec;
+  --sobre-erro: #ffffff;
+  --ok: #004828;
+  --ok-fundo: #e6f0ea;
+  --atencao: #8a5a00;
+  --atencao-fundo: #fff4dc;
+
+  /* forma e espaço */
+  --raio: 8px;
+  --raio-grande: 12px;
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --alvo-toque: 44px;
+  --largura-conteudo: 1100px;
+  --sombra-folha: 0 -4px 16px rgba(0, 0, 0, 0.12);
+
+  /* áreas seguras (iPhone/PWA em tela cheia) */
+  --seguro-topo: env(safe-area-inset-top, 0px);
+  --seguro-base: env(safe-area-inset-bottom, 0px);
+  --seguro-esq: env(safe-area-inset-left, 0px);
+  --seguro-dir: env(safe-area-inset-right, 0px);
+
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --primaria: #4caf7d;
+    --primaria-hover: #6cc795;
+    --primaria-suave: #12261b;
+    --sobre-primaria: #08140e;
+    --fundo: #0e1411;
+    --superficie: #151d18;
+    --borda: #27332c;
+    --texto: #e6ece8;
+    --texto-suave: #9aa9a0;
+    --topo-fundo: #0a110d;
+    --erro: #ff9b9b;
+    --erro-fundo: #3a1c1c;
+    --sobre-erro: #1b212a;
+    --ok: #7fd9a6;
+    --ok-fundo: #12261b;
+    --atencao: #f2c46d;
+    --atencao-fundo: #33270e;
+    --sombra-folha: 0 -4px 16px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-tema='escuro'] {
+  --primaria: #4caf7d;
+  --primaria-hover: #6cc795;
+  --primaria-suave: #12261b;
+  --sobre-primaria: #08140e;
+  --fundo: #0e1411;
+  --superficie: #151d18;
+  --borda: #27332c;
+  --texto: #e6ece8;
+  --texto-suave: #9aa9a0;
+  --topo-fundo: #0a110d;
+  --erro: #ff9b9b;
+  --erro-fundo: #3a1c1c;
+  --sobre-erro: #1b212a;
+  --ok: #7fd9a6;
+  --ok-fundo: #12261b;
+  --atencao: #f2c46d;
+  --atencao-fundo: #33270e;
+  --sombra-folha: 0 -4px 16px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+:root[data-tema='claro'] {
+  color-scheme: light;
+}

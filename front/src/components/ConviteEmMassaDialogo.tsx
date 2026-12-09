@@ -4,6 +4,7 @@ import { usuariosApi } from '../api/endpoints'
 import { useCarga } from '../useCarga'
 import { Carregando } from './Carregando'
 import { Dialogo } from './Dialogo'
+import { Aviso } from './Aviso'
 
 const POR_RODADA = 50
 
@@ -38,15 +39,13 @@ export function ConviteEmMassaDialogo({ onFechar }: Props) {
 
   return (
     <Dialogo titulo="Convidar membros do rol" onFechar={fechar}>
-      {erroPrevia && !previa && <p className="aviso erro" role="alert">{erroPrevia}</p>}
+      {erroPrevia && !previa && <Aviso tipo="erro">{erroPrevia}</Aviso>}
       {!previa && !erroPrevia && <Carregando />}
 
       {previa && (
         <>
           {convidadosTotal > 0 && (
-            <p className="aviso sucesso" role="status">
-              {convidadosTotal} {convidadosTotal === 1 ? 'convite enviado' : 'convites enviados'}.
-            </p>
+            <Aviso tipo="sucesso">{convidadosTotal} {convidadosTotal === 1 ? 'convite enviado' : 'convites enviados'}.</Aviso>
           )}
 
           {previa.elegiveis > 0 ? (
@@ -67,7 +66,7 @@ export function ConviteEmMassaDialogo({ onFechar }: Props) {
             </ul>
           )}
 
-          {erro && <p className="aviso erro" role="alert">{erro}</p>}
+          {erro && <Aviso tipo="erro">{erro}</Aviso>}
           <div className="acoes-form">
             {previa.elegiveis > 0 && (
               <button type="button" className="botao" onClick={convidar} disabled={enviando}>

@@ -6,6 +6,7 @@ import { SIGLA } from '../rotulos'
 import { Campo } from './Campo'
 import { CampoSelect } from './CampoSelect'
 import { Dialogo } from './Dialogo'
+import { Aviso } from './Aviso'
 
 interface Props {
   /** Siglas que a igreja ainda não criou (só pode haver uma sociedade de cada) */
@@ -47,7 +48,7 @@ export function NovaSociedadeDialogo({ disponiveis, onCriada, onFechar }: Props)
           maxLength={255}
           ajuda="Ex.: o nome da sua sociedade local. Em branco, usa só a sigla."
         />
-        {erro && <p className="aviso erro" role="alert">{erro}</p>}
+        {erro && <Aviso tipo="erro">{erro}</Aviso>}
         <div className="acoes-form">
           <button type="submit" className="botao" disabled={enviando}>
             {enviando ? 'Criando…' : 'Criar sociedade'}
